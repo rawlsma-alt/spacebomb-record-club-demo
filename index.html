@@ -280,7 +280,7 @@ V.checkout=function(k){var x=TIERS[k]||TIERS.year;k=TIERS[k]?k:'year';
  return hdr()+'<section class="ph co bg-tape dim"><div class="panel" id="cop"><div class="sum"><div><b>'+x.name+'</b><div style="font-size:13px;color:#333">'+x.note+'</div></div><span>$'+x.price+'</span></div>'+
  '<div class="note"><b>Test mode.</b> Nothing is charged. Use card 4242 4242 4242 4242, any future date, any CVC.</div>'+
  '<div class="fld"><label>Email</label><input id="em" value="listener@example.com"></div><div class="fld"><label>Name on card</label><input value="Sam Listener"></div><div class="fld"><label>Card number</label><input value="4242 4242 4242 4242" inputmode="numeric"></div><div class="two"><div class="fld"><label>Expiry</label><input value="12 / 29"></div><div class="fld"><label>CVC</label><input value="123"></div></div>'+
- '<div style="margin-top:22px"><button class="btn wide" data-pay="'+k+'">Pay $'+x.price+' (test)</button></div><div class="fine">Payments would run through Stripe. This prototype only pretends.</div></div></section>'+footer()};
+ '<div style="margin-top:22px"><button class="btn wide" data-pay="'+k+'">Pay $'+x.price+' (test)</button></div><div class="fine">Payments would run through Square. This prototype only pretends.</div></div></section>'+footer()};
 function paid(k){var x=TIERS[k];S.member=k;LS.set('src-member',k);var p=$('#cop');
  p.innerHTML='<h2 style="margin-bottom:10px">You&rsquo;re in.</h2><p>Welcome to the Spacebomb Record Club. Your '+x.name+' is active and December&rsquo;s record is waiting in your library.</p><p style="color:#444">A receipt is on its way to '+esc(($('#em')||{}).value||'you')+'. (Not really. This is a prototype.)</p><div style="display:flex;align-items:center;gap:16px;margin:22px 0 4px">'+sleeve(CUR,'','width:96px;flex:none')+'<div><div class="k">NO. '+CUR.roman+' &middot; OUT NOW</div><b style="font-size:15px">'+esc(CUR.title)+'</b><div style="font-size:13px;color:#444">'+esc(CUR.artist)+'</div></div></div><div style="margin-top:20px"><a class="btn wide" href="#/library">Open the library</a></div>';
 }
@@ -313,7 +313,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go],
  if(t.dataset.go){location.hash='#'+t.dataset.go;return}
  if(t.dataset.menu!==undefined){$('#menu').classList.add('open');return}
  if(t.closest('.menu')){$('#menu').classList.remove('open');return}
- if(t.dataset.pay){t.textContent='Contacting Stripe (test)…';t.disabled=true;setTimeout(function(){paid(t.dataset.pay)},1300);return}
+ if(t.dataset.pay){t.textContent='Starting secure checkout (test)…';t.disabled=true;setTimeout(function(){paid(t.dataset.pay)},1300);return}
  if(t.dataset.demo!==undefined){S.member='year';LS.set('src-member','year');route();return}
  if(t.dataset.out!==undefined){S.member='';LS.del('src-member');location.hash='#/';return}
  if(t.dataset.play){var a=byId(t.dataset.play);if(P.a===a&&!P.el.paused){P.el.pause()}else if(P.a===a){P.el.play()}else play(a,0);return}
